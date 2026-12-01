@@ -161,7 +161,7 @@ new #[Layout('layouts::public')] #[Title('Find a home near FUTA')] class extends
         </figcaption>
     </figure>
 
-    <div class="flex items-center justify-between gap-4">
+    <div id="listing-results" class="flex items-center justify-between gap-4">
         <flux:text aria-live="polite">{{ trans_choice(':count home found|:count homes found', $this->listings->total()) }}</flux:text>
         <flux:button size="sm" variant="ghost" wire:click="clearFilters">{{ __('Show all homes') }}</flux:button>
     </div>
@@ -180,6 +180,6 @@ new #[Layout('layouts::public')] #[Title('Find a home near FUTA')] class extends
             @endforeach
         </ul>
 
-        <flux:pagination :paginator="$this->listings" />
+        <flux:pagination :paginator="$this->listings" scroll-to="#listing-results" />
     @endif
 </div>

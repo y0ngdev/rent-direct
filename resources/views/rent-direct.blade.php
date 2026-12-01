@@ -43,18 +43,32 @@
 <link rel="modulepreload" href="{{ asset('assets/moments/photo-chapters/moment.js') }}">
 <link rel="modulepreload" href="{{ asset('assets/moments/word-highlight/moment.js') }}">
 <style>
-  /* a listing photograph keeps one shape in its card; on a phone the full-width one is wider */
-  #homes .tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); }
-  #homes .tile a { display: grid; gap: var(--s-2); }
-  @media (max-width: 639px) { #homes .tile:last-child:nth-child(odd) img { aspect-ratio: 16 / 9; } }
+  /* listing tiles: on desktop the photographs take what the screen leaves under the heading */
+  #homes .tile { gap: var(--s-3); }
+  #homes .tile__facts { margin-top: calc(-1 * var(--s-2)); }
+  #homes .tile__media > img { position: absolute; inset: 0; }
+  @media (min-width: 1024px) {
+    #homes .grid { grid-template-rows: minmax(0, 1fr); }
+    #homes .tile { grid-template-rows: minmax(0, 1fr) auto auto; align-content: stretch; }
+    #homes .tile__media { aspect-ratio: auto; min-height: 0; }
+  }
+  /* two-up below desktop: an odd last tile runs across the row in a wider shape */
+  @media (max-width: 1023px) { #homes .tile:last-child:nth-child(odd) { --tile-ratio: 21 / 9; } }
+  @media (max-width: 639px) { #homes .tile__media { aspect-ratio: var(--tile-ratio, 1 / 1); } }
   /* the checks list beside its photograph */
   #checks .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-body); }
   .side-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); min-height: 280px; }
   .side-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   /* each photograph beside text runs to the foot of its screen */
   @media (min-width: 1024px) { #checks .grid, #landlords .grid { grid-template-rows: minmax(0, 1fr); } .side-photo { align-self: stretch; } }
-  /* stacked: the photograph keeps its own shape across the column */
-  @media (max-width: 1023px) { .side-photo { align-self: start; width: 100%; aspect-ratio: 4 / 3; min-height: 0; margin-top: var(--s-5); } }
+  /* stacked: the words take their height and the photograph takes the rest of the screen */
+  @media (max-width: 1023px) {
+    main > section:is(#checks, #landlords) > .wrap > .grid { flex: 1 0 auto; grid-template-rows: auto minmax(180px, 1fr); }
+    .side-photo { align-self: stretch; width: 100%; min-height: 0; margin-top: var(--s-4); }
+  }
+  @media (max-width: 639px) {
+    main > section:is(#checks, #landlords) > .wrap { display: flex; flex-direction: column; }
+  }
 </style>
 </head>
 <body>
@@ -64,7 +78,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top">rentdirect</a>
+    <a class="nav__logo" href="{{ route('home') }}">rentdirect</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
         <a class="nav__link" href="#homes">Homes <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -85,7 +99,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#renting">Renting</a></div>
-      <div class="nav__item"><a class="nav__link" href="#checks">Checks</a></div>
+      <div class="nav__item"><a class="nav__link" href="#checks">Documents</a></div>
       <div class="nav__item"><a class="nav__link" href="#landlords">Landlords</a></div>
     </nav>
     <div class="nav__actions">
@@ -114,7 +128,7 @@
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img src="{{ asset('images/apartment-block-accra.jpg') }}" alt="A four-storey apartment block with balconies under a tiled roof" width="1920" height="1724" fetchpriority="high" data-source="library" data-subject="apartment block">
+        <img src="{{ asset('images/apartment-block-accra.jpg') }}" srcset="{{ asset('images/apartment-block-accra-800.jpg') }} 800w, {{ asset('images/apartment-block-accra.jpg') }} 1920w" sizes="(min-width: 1024px) 50vw, 100vw" alt="A four-storey apartment block with balconies under a tiled roof" width="1920" height="1724" fetchpriority="high" data-source="library" data-subject="apartment block">
         @if ($lowestRent)
           <div class="ly-float">
             <div class="ly-float__row"><span class="ly-live">Vacant now</span><span>per year</span></div>
@@ -129,51 +143,53 @@
     <div class="wrap">
       <div class="section-head section-head--split">
         <div><h2 id="homes-h">Vacant homes near FUTA</h2></div>
-        <a class="link" href="{{ route('listings.index') }}">See every home on the map</a>
+        <a class="link" href="{{ route('listings.index') }}">See the map</a>
       </div>
       @if ($listings->isEmpty())
         <p class="t-lead measure">No homes are listed yet. Create a student account and save an alert to hear about the first one.</p>
         <p><a class="link" href="{{ route('register') }}">Create a student account</a></p>
       @else
-        <ul class="grid">
+        <div class="grid fill">
           @foreach ($listings as $listing)
-            <li class="tile span-4">
-              <a href="{{ route('listings.show', $listing) }}">
+            <a class="tile span-4" href="{{ route('listings.show', $listing) }}">
+              <div class="tile__media">
                 @if ($listing->photos->isNotEmpty())
                   <img src="{{ $listing->photos->first()->url() }}" alt="Photograph for {{ $listing->title }}" width="1280" height="960" loading="lazy" data-source="client" data-subject="listing">
                 @endif
-                <h3 class="t-card">{{ $listing->title }}</h3>
-                <p class="muted">{{ $listing->area->label() }}, {{ $listing->distance_km }} km from campus</p>
-                <p>{{ $listing->formattedRent() }} a year</p>
-              </a>
-            </li>
+              </div>
+              <div class="tile__head">
+                <h3>{{ $listing->title }}</h3>
+                <span class="tile__price">{{ $listing->formattedRent() }} a year</span>
+              </div>
+              <p class="tile__facts">{{ $listing->area->label() }}, {{ $listing->distance_km }} km from campus</p>
+            </a>
           @endforeach
-        </ul>
+        </div>
       @endif
     </div>
   </section>
 
   <section class="section" id="renting" data-moment="photo-chapters" aria-labelledby="renting-h">
     <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="renting-h">How renting works</h2><p>Four steps take a vacant room to an agreed deal.</p></div>
+      <div class="mo-ph__head"><h2 id="renting-h">Renting a room in four steps</h2><p>From a vacant listing to an agreed deal.</p><p><a class="link" href="{{ route('listings.index') }}">See vacant rooms</a></p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="{{ asset('images/two-storey-house-accra.jpg') }}" alt="A two-storey house with a balcony behind a red wall" width="1920" height="1440" loading="lazy" data-source="library" data-subject="house"></figure>
+          <figure class="mo-ph__pic"><img src="{{ asset('images/two-storey-house-accra.jpg') }}" srcset="{{ asset('images/two-storey-house-accra-800.jpg') }} 800w, {{ asset('images/two-storey-house-accra.jpg') }} 1920w" sizes="(min-width: 1024px) 66vw, 100vw" alt="A two-storey house with a balcony behind a red wall" width="1920" height="1440" loading="lazy" data-source="library" data-subject="house"></figure>
           <h3>The landlord lists the home</h3>
           <p>A checked landlord adds photos, the yearly rent and the details, then pins the home on the map.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="{{ asset('images/houses-katampe-hill-abuja.jpg') }}" alt="Houses behind perimeter walls seen from a hill" width="1920" height="1440" loading="lazy" data-source="library" data-subject="houses"></figure>
+          <figure class="mo-ph__pic"><img src="{{ asset('images/houses-katampe-hill-abuja.jpg') }}" srcset="{{ asset('images/houses-katampe-hill-abuja-800.jpg') }} 800w, {{ asset('images/houses-katampe-hill-abuja.jpg') }} 1920w" sizes="(min-width: 1024px) 66vw, 100vw" alt="Houses behind perimeter walls seen from a hill" width="1920" height="1440" loading="lazy" data-source="library" data-subject="houses"></figure>
           <h3>The student searches</h3>
           <p>Filter vacant rooms by rent, area, home type and distance from campus, as a list or on the map.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="{{ asset('images/single-upper-room.jpg') }}" alt="A pink house with an outside staircase to the upper room" width="1920" height="1279" loading="lazy" data-source="library" data-subject="upstairs room"></figure>
+          <figure class="mo-ph__pic"><img src="{{ asset('images/single-upper-room.jpg') }}" srcset="{{ asset('images/single-upper-room-800.jpg') }} 800w, {{ asset('images/single-upper-room.jpg') }} 1920w" sizes="(min-width: 1024px) 66vw, 100vw" alt="A pink house with an outside staircase to the upper room" width="1920" height="1279" loading="lazy" data-source="library" data-subject="upstairs room"></figure>
           <h3>They message each other</h3>
           <p>A verified student writes to the landlord in the app, and the chat stays private to both.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="{{ asset('images/apartment-living-room.jpg') }}" alt="A furnished living room with a blue wall and an orange armchair" width="1920" height="1440" loading="lazy" data-source="library" data-subject="living room"></figure>
+          <figure class="mo-ph__pic"><img src="{{ asset('images/apartment-living-room.jpg') }}" srcset="{{ asset('images/apartment-living-room-800.jpg') }} 800w, {{ asset('images/apartment-living-room.jpg') }} 1920w" sizes="(min-width: 1024px) 66vw, 100vw" alt="A furnished living room with a blue wall and an orange armchair" width="1920" height="1440" loading="lazy" data-source="library" data-subject="living room"></figure>
           <h3>Both agree the deal</h3>
           <p>One side writes the terms. When the other accepts, the deal is recorded and the home shows as rented.</p>
         </li>
@@ -188,7 +204,7 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="checks" aria-labelledby="checks-h" style="--hm: 2">
+  <section class="section ground-inverse" id="checks" aria-labelledby="checks-h">
     <div class="wrap">
       <div class="section-head"><h2 id="checks-h">Documents checked before contact</h2></div>
       <div class="grid fill">
@@ -199,13 +215,13 @@
           <li><span class="rows__name">Alerts<small>In the app and by email for saved searches</small></span><span class="rows__value">On new rooms</span></li>
         </ul>
         <div class="side-photo span-6 start-7">
-          <img src="{{ asset('images/apartment-bedroom.jpg') }}" alt="A made bed with a bench and a writing table in a bright room" width="1280" height="960" loading="lazy" data-source="library" data-subject="bedroom">
+          <img src="{{ asset('images/apartment-bedroom.jpg') }}" srcset="{{ asset('images/apartment-bedroom-800.jpg') }} 800w, {{ asset('images/apartment-bedroom.jpg') }} 1280w" sizes="(min-width: 1024px) 50vw, 100vw" alt="A made bed with a bench and a writing table in a bright room" width="1280" height="960" loading="lazy" data-source="library" data-subject="bedroom">
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="landlords" aria-labelledby="landlords-h" style="--hm: 2">
+  <section class="section" id="landlords" aria-labelledby="landlords-h">
     <div class="wrap">
       <div class="grid fill">
         <div class="span-5">
@@ -216,7 +232,7 @@
           <a class="btn btn--secondary" href="{{ route('register', ['role' => 'landlord']) }}">Add your rental</a>
         </div>
         <div class="side-photo span-6 start-7">
-          <img src="{{ asset('images/storey-building-ghana.jpg') }}" alt="A two-storey building with an upstairs veranda and shops below" width="1280" height="852" loading="lazy" data-source="library" data-subject="storey building">
+          <img src="{{ asset('images/storey-building-ghana.jpg') }}" srcset="{{ asset('images/storey-building-ghana-800.jpg') }} 800w, {{ asset('images/storey-building-ghana.jpg') }} 1280w" sizes="(min-width: 1024px) 50vw, 100vw" alt="A two-storey building with an upstairs veranda and shops below" width="1280" height="852" loading="lazy" data-source="library" data-subject="storey building">
         </div>
       </div>
     </div>
@@ -230,12 +246,12 @@
         <div><h2 id="close-h">Find your next room</h2><p class="t-lead">Browsing is open to everyone.</p></div>
         <a class="btn btn--primary" href="{{ route('listings.index') }}">Search homes</a>
       </div>
-      <div class="close__media"><img src="{{ asset('images/rooftop-terrace-accra.jpg') }}" alt="A white apartment building with a roof terrace and balconies" width="1920" height="1440" loading="lazy" data-source="library" data-subject="apartment terrace"></div>
+      <div class="close__media"><img src="{{ asset('images/rooftop-terrace-accra.jpg') }}" srcset="{{ asset('images/rooftop-terrace-accra-800.jpg') }} 800w, {{ asset('images/rooftop-terrace-accra.jpg') }} 1920w" sizes="100vw" alt="A white apartment building with a roof terrace and balconies" width="1920" height="1440" loading="lazy" data-source="library" data-subject="apartment terrace"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <a class="nav__logo" href="#top">rentdirect</a>
+          <a class="nav__logo" href="{{ route('home') }}">rentdirect</a>
           <p class="footer__lede">Student housing near FUTA, agreed between student and landlord.</p>
         </div>
         <div class="span-3 start-7 footer__col">

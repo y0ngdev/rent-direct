@@ -56,6 +56,27 @@ test('the landing page search carries its filters to the results', function () {
         ->assertDontSeeHtml(route('listings.show', $other));
 });
 
+test('homes are shown twelve to a page', function () {
+    $oldest = Listing::factory()->create();
+    Listing::factory()->count(12)->create();
+    $oldestLink = 'href="'.route('listings.show', $oldest).'"';
+
+    Livewire::test('pages::listings.index')
+        ->assertSee('13 homes found')
+        ->assertDontSeeHtml($oldestLink)
+        ->call('nextPage')
+        ->assertSeeHtml($oldestLink);
+});
+
+test('changing a filter returns to the first page', function () {
+    Listing::factory()->count(13)->create(['area' => 'south-gate']);
+
+    Livewire::test('pages::listings.index')
+        ->call('gotoPage', 2)
+        ->set('area', 'south-gate')
+        ->assertSet('paginators.page', 1);
+});
+
 test('listing text is escaped on the listing page', function () {
     $listing = Listing::factory()->create(['title' => '<script>alert(1)</script>']);
 
