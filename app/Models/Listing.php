@@ -117,6 +117,22 @@ class Listing extends Model
             });
     }
 
+    /**
+     * Load what a listing card shows: its photos and the landlord's rating.
+     *
+     * @param  Builder<Listing>  $query
+     */
+    #[Scope]
+    protected function withCardDetails(Builder $query): void
+    {
+        $query->with([
+            'photos',
+            'landlord' => fn ($landlord) => $landlord
+                ->withAvg('receivedReviews', 'rating')
+                ->withCount('receivedReviews'),
+        ]);
+    }
+
     public function isVisible(): bool
     {
         return $this->status === ListingStatus::Available && $this->landlord->isVerified();

@@ -61,7 +61,7 @@
                    class="text-sm text-center text-red-600 dark:text-red-400"></p>
             </div>
 
-            <p class="auth-separator">{{ $separator }}</p>
+            <flux:separator :text="$separator" class="mt-6" />
         </div>
     </template>
 </div>

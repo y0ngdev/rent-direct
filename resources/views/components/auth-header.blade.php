@@ -3,7 +3,7 @@
     'description',
 ])
 
-<div class="auth-heading flex w-full flex-col">
+<div class="flex w-full flex-col">
     <flux:heading size="xl" level="1">{{ $title }}</flux:heading>
-    <flux:subheading>{{ $description }}</flux:subheading>
+    <flux:text class="mt-1">{{ $description }}</flux:text>
 </div>

@@ -15,7 +15,7 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         return view('rent-direct', [
-            'listings' => Listing::query()->visible()->latest()->latest('id')->limit(3)->get(),
+            'listings' => Listing::query()->visible()->withCardDetails()->latest()->latest('id')->limit(4)->get(),
             'areas' => ListingArea::cases(),
             'types' => ListingType::cases(),
         ]);

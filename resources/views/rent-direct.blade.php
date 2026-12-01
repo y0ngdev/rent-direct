@@ -6,8 +6,8 @@
     <div class="site-layout">
         <div class="content-column">
             <x-public-header class="max-w-3xl">
-                <a class="hover:text-accent-content" href="#how-it-works">{{ __('How it works') }}</a>
-                <a class="hover:text-accent-content" href="#trust">{{ __('Trust') }}</a>
+                <a class="hover:text-accent-content max-sm:hidden" href="#how-it-works">{{ __('How it works') }}</a>
+                <a class="hover:text-accent-content max-sm:hidden" href="#trust">{{ __('Trust') }}</a>
             </x-public-header>
 
             <section class="hero-section mx-auto flex w-full max-w-3xl flex-col justify-center space-y-6 px-5 py-14" aria-labelledby="hero-title">
@@ -144,7 +144,8 @@
         <figure class="photo-rail" aria-label="Photographs of the FUTA campus in Akure">
             <img class="photo-base" src="{{ asset('images/federal-university-of-technology-akure-ondo-state.jpg') }}" alt="" width="1920" height="1436" fetchpriority="high" aria-hidden="true">
             <div class="photo-stage" data-reveal>
-                <img class="photo-scene" src="{{ asset('images/federal-university-of-technology-akure-ondo-state-2.jpg') }}" alt="A sign for the Federal University of Technology Akure beside the campus road" width="1920" height="1436" loading="lazy" data-scene-image="futa-campus" aria-hidden="true">
+                <img class="photo-scene is-active" src="{{ asset('images/federal-university-of-technology-akure-ondo-state.jpg') }}" alt="The FUTA monument at the Federal University of Technology Akure" width="1920" height="1436" data-scene-image="futa-sign">
+                <img class="photo-scene"src="{{ asset('images/federal-university-of-technology-akure-ondo-state-2.jpg') }}" alt="A sign for the Federal University of Technology Akure beside the campus road" width="1920" height="1436" loading="lazy" data-scene-image="futa-campus" aria-hidden="true">
                 <img class="photo-scene" src="{{ asset('images/centre-for-continuing-education-federal-university-of.jpg') }}" alt="Centre for Continuing Education building at FUTA" width="1920" height="1436" loading="lazy" data-scene-image="continuing" aria-hidden="true">
                 <img class="photo-scene" src="{{ asset('images/albert-ilemobade-library-federal-university-of-technology.jpg') }}" alt="Albert Ilemobade Library building at FUTA" width="1920" height="1436" loading="lazy" data-scene-image="library" aria-hidden="true">
                 <figcaption class="photo-caption">

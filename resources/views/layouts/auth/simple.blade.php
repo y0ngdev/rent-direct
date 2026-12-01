@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
-        @include('partials.head')
+        @include('partials.public-head')
     </head>
-    <body class="auth-page antialiased">
+    <body class="rd-app rd-public min-h-screen antialiased">
         <div class="auth-layout">
             <aside class="auth-visual" aria-label="RentDirect for the FUTA community">
-                <a class="brand auth-brand" href="{{ route('home') }}" wire:navigate>rent<span>direct</span></a>
+                {{-- Links to the home page load in full so its scroll effects start. --}}
+                <a class="brand px-5 py-4" href="{{ route('home') }}">rent<span>direct</span></a>
                 <img
                     class="auth-photo"
                     src="{{ asset('images/federal-university-of-technology-akure-ondo-state-2.jpg') }}"
@@ -18,10 +16,10 @@
                     height="1436"
                     fetchpriority="high"
                 >
-                <div class="auth-visual-caption">
-                    <p class="auth-visual-title">Student housing, direct.</p>
-                    <p>Find a home around FUTA with clear rent and no caretaker middlemen.</p>
-                    <p class="auth-photo-credit">
+                <div class="auth-visual-caption space-y-1 bg-accent p-5 text-accent-foreground">
+                    <p class="auth-visual-title">{{ __('Student housing, direct.') }}</p>
+                    <p>{{ __('Find a home around FUTA with clear rent and no caretaker middlemen.') }}</p>
+                    <p class="pt-3 text-sm [&_a]:underline [&_a]:underline-offset-3">
                         Campus photo by <a href="https://commons.wikimedia.org/wiki/File:Federal_University_of_Technology,_Akure,_Ondo_State_2.jpg">Favouridowu</a>,
                         <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.
                     </p>
@@ -29,9 +27,9 @@
             </aside>
 
             <main class="auth-main">
-                <header class="auth-topbar">
-                    <a class="brand auth-mobile-brand" href="{{ route('home') }}" wire:navigate>rent<span>direct</span></a>
-                    <a class="auth-return-link" href="{{ route('home') }}" wire:navigate>Return to homes</a>
+                <header class="flex items-center justify-between gap-4 px-5 py-4 text-sm">
+                    <a class="brand min-[801px]:invisible" href="{{ route('home') }}">rent<span>direct</span></a>
+                    <a class="hover:text-accent-content" href="{{ route('listings.index') }}">{{ __('Find a home') }}</a>
                 </header>
                 <div class="auth-form-shell">
                     {{ $slot }}

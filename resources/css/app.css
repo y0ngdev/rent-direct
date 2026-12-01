@@ -349,8 +349,7 @@ html {
     width: 100%;
 }
 
-/* Matches the point where the brand in the form column becomes hidden. */
-@media (max-width: 1023px) {
+@media (max-width: 800px) {
     .auth-layout {
         grid-template-columns: 1fr;
     }
