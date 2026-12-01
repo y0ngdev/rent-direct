@@ -1,42 +1,4 @@
-const searchForm = document.querySelector('[data-listing-search]');
-
-if (searchForm) {
-    const listingRows = [...document.querySelectorAll('[data-listing]')];
-    const resultCount = document.querySelector('#listing-count');
-    const emptyMessage = document.querySelector('.empty-results');
-
-    const updateListings = () => {
-        const formData = new FormData(searchForm);
-        const area = String(formData.get('area') ?? '');
-        const type = String(formData.get('type') ?? '');
-        const budgetValue = String(formData.get('budget') ?? '').trim();
-        const budget = budgetValue === '' ? null : Number(budgetValue);
-        let visibleCount = 0;
-
-        listingRows.forEach((row) => {
-            const matchesArea = area === '' || row.dataset.area === area;
-            const matchesType = type === '' || row.dataset.type === type;
-            const matchesBudget = budget === null || Number(row.dataset.price) <= budget;
-            const isVisible = matchesArea && matchesType && matchesBudget;
-
-            row.hidden = !isVisible;
-            visibleCount += Number(isVisible);
-        });
-
-        resultCount.textContent = `${visibleCount} example ${visibleCount === 1 ? 'listing' : 'listings'}`;
-        emptyMessage.hidden = visibleCount > 0;
-    };
-
-    searchForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        updateListings();
-        document.querySelector('#homes')?.scrollIntoView({ behavior: 'smooth' });
-    });
-
-    searchForm.addEventListener('reset', () => {
-        window.setTimeout(updateListings);
-    });
-}
+import './maps';
 
 const revealElements = document.querySelectorAll('[data-reveal]');
 

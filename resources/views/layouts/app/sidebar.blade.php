@@ -3,7 +3,7 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
+    <body class="rd-app min-h-screen bg-white dark:bg-zinc-800">
         <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
@@ -15,6 +15,34 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+
+                    <flux:sidebar.item icon="map" :href="route('listings.index')">
+                        {{ __('Find a home') }}
+                    </flux:sidebar.item>
+
+                    @if (auth()->user()->isLandlord())
+                        <flux:sidebar.item icon="building-office" :href="route('landlord.listings')" :current="request()->routeIs('landlord.*')" wire:navigate>
+                            {{ __('My listings') }}
+                        </flux:sidebar.item>
+                    @endif
+
+                    @unless (auth()->user()->isAdmin())
+                        <livewire:inbox-nav />
+
+                        <flux:sidebar.item icon="document-check" :href="route('deals.index')" :current="request()->routeIs('deals.*')" wire:navigate>
+                            {{ __('Deals') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="shield-check" :href="route('verification.edit')" :current="request()->routeIs('verification.*')" wire:navigate>
+                            {{ __('Verification') }}
+                        </flux:sidebar.item>
+                    @endunless
+
+                    @if (auth()->user()->isAdmin())
+                        <flux:sidebar.item icon="shield-check" :href="route('admin.verifications')" :current="request()->routeIs('admin.*')" wire:navigate>
+                            {{ __('Review verifications') }}
+                        </flux:sidebar.item>
+                    @endif
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
