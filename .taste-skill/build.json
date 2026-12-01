@@ -1,0 +1,10 @@
+{
+ "page": null,
+ "dir": "C:\\Users\\yongdev\\www\\rent-direct",
+ "kind": "service",
+ "start": "2026-12-01T15:47:58.063Z",
+ "by": "start.mjs",
+ "url": "http://127.0.0.1:8123/",
+ "category": "student housing",
+ "primary": "Search homes"
+}

@@ -1,0 +1,21 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "hanken",
+  "instrument",
+  "source-serif"
+ ],
+ "moments": [
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-01T15:47:58.333Z",
+   "seed": "5013b261"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-01T15:47:58.333Z",
+   "seed": "5013b261"
+  }
+ ]
+}
