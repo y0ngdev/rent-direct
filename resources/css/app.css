@@ -513,6 +513,7 @@ body.rentdirect {
     display: block;
     width: 100%;
     height: calc(100svh - 24px);
+    border-radius: 20px;
     object-fit: cover;
     object-position: center 70%;
 }
@@ -525,7 +526,6 @@ body.rentdirect {
     margin-top: calc(24px - 100svh);
     overflow: hidden;
     border-radius: 20px;
-    background: #cbd6d9;
 }
 
 .photo-scene {

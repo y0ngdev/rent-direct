@@ -74,7 +74,7 @@ if (photoScenes.length && 'IntersectionObserver' in window) {
             return;
         }
 
-        const activeScene = activeEntry.target.dataset.scene;
+        const activeScene = activeEntry.target.dataset.picture;
         photoScenes.forEach((image) => {
             const isActive = image.dataset.sceneImage === activeScene;
 
