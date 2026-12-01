@@ -1,161 +1,273 @@
-<x-layouts::public
-    :title="__('Student housing, direct')"
-    description="Find student housing around FUTA and connect directly with landlords. Clear rents, verified details, no caretaker middlemen."
-    :show-header="false"
->
-    <div class="site-layout">
-        <div class="content-column">
-            <x-public-header class="max-w-3xl">
-                <a class="hover:text-accent-content max-sm:hidden" href="#how-it-works">{{ __('How it works') }}</a>
-                <a class="hover:text-accent-content max-sm:hidden" href="#trust">{{ __('Trust') }}</a>
-            </x-public-header>
-
-            <section class="hero-section mx-auto flex w-full max-w-3xl flex-col justify-center space-y-6 px-5 py-14" aria-labelledby="hero-title">
-                <div class="space-y-3" data-reveal>
-                    <flux:heading level="1" id="hero-title" class="hero-title">{{ __('Find a home.') }}<br>{{ __('Deal direct.') }}</flux:heading>
-                    <flux:text size="lg" class="max-w-md">{{ __('RentDirect connects FUTA students with landlords around Akure, with clear rent and no caretaker middlemen.') }}</flux:text>
-                </div>
-
-                <form class="grid gap-4 sm:grid-cols-2" method="GET" action="{{ route('listings.index') }}">
-                    <flux:select name="area" :label="__('Area')">
-                        <flux:select.option value="">{{ __('All areas') }}</flux:select.option>
-                        @foreach ($areas as $area)
-                            <flux:select.option :value="$area->value">{{ $area->label() }}</flux:select.option>
-                        @endforeach
-                    </flux:select>
-
-                    <flux:select name="type" :label="__('Home type')">
-                        <flux:select.option value="">{{ __('Any type') }}</flux:select.option>
-                        @foreach ($types as $type)
-                            <flux:select.option :value="$type->value">{{ $type->label() }}</flux:select.option>
-                        @endforeach
-                    </flux:select>
-
-                    <flux:input name="budget" :label="__('Max rent per year (₦)')" type="number" min="0" inputmode="numeric" placeholder="120000" />
-
-                    <flux:button type="submit" variant="primary" icon="magnifying-glass" class="self-end">{{ __('Search homes') }}</flux:button>
-                </form>
-
-                <div>
-                    <flux:link :href="route('listings.index')">{{ __('Browse all homes on the map') }} →</flux:link>
-                </div>
-            </section>
-
-            <section id="homes" class="mx-auto w-full max-w-3xl space-y-6 px-5 py-14" data-picture="futa-sign" aria-labelledby="homes-title">
-                <div class="space-y-1" data-reveal>
-                    <flux:heading size="xl" level="2" id="homes-title">{{ __('Homes near FUTA') }}</flux:heading>
-                    <flux:text>{{ __('Compare the details first. Reach out to the owner directly when a place feels right.') }}</flux:text>
-                </div>
-
-                @if ($listings->isEmpty())
-                    <flux:callout icon="bell">
-                        <flux:callout.heading>{{ __('No homes are listed yet') }}</flux:callout.heading>
-                        <flux:callout.text>{{ __('Create a student account and save an alert to hear about the first one.') }}</flux:callout.text>
-                    </flux:callout>
-                @else
-                    <ul class="grid gap-6 sm:grid-cols-2">
-                        @foreach ($listings as $listing)
-                            <li data-reveal>
-                                <x-listing-card :listing="$listing" :level="3" />
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
-            </section>
-
-            <section id="how-it-works" class="mx-auto w-full max-w-3xl space-y-6 px-5 py-14" data-picture="continuing" aria-labelledby="how-title">
-                <div class="space-y-1" data-reveal>
-                    <flux:heading size="xl" level="2" id="how-title">{{ __('How RentDirect FUTA works') }}</flux:heading>
-                    <flux:text>{{ __('Four steps from an empty room to an agreed deal, with no caretaker in the middle.') }}</flux:text>
-                </div>
-
-                <ol class="grid gap-4 sm:grid-cols-2">
-                    @foreach ([
-                        ['home', __('Landlord lists'), __('A verified landlord uploads the property with real photos, price and details.')],
-                        ['magnifying-glass', __('Student searches'), __('Students browse verified listings by price, location and type.')],
-                        ['chat-bubble-left-right', __('Direct messaging'), __('The student contacts the landlord directly inside the app.')],
-                        ['document-check', __('Fair deal closed'), __('Both sides see the same written terms, and the deal counts only when the other person accepts.')],
-                    ] as [$icon, $step, $explanation])
-                        <li data-reveal>
-                            <flux:card class="h-full space-y-3">
-                                <flux:icon :name="$icon" class="text-accent-content" />
-                                <flux:heading size="lg" level="3">{{ $loop->iteration }}. {{ $step }}</flux:heading>
-                                <flux:text>{{ $explanation }}</flux:text>
-                            </flux:card>
-                        </li>
-                    @endforeach
-                </ol>
-
-                <dl class="grid gap-6 pt-4 sm:grid-cols-2">
-                    @foreach ([
-                        [__('Landlord verification'), __('NIN, property documents and ownership proof are checked before listing.')],
-                        [__('Student ID verification'), __('FUTA matric number and student ID are sent at signup and checked before messaging.')],
-                        [__('In-app messaging'), __('A private chat between one student and the landlord.')],
-                        [__('Ratings and reviews'), __('Students rate landlords after an agreed deal.')],
-                        [__('Map-based search'), __('See homes near FUTA and filter by distance and area.')],
-                        [__('Vacancy alerts'), __('Hear about it as soon as a matching room is listed.')],
-                    ] as [$feature, $explanation])
-                        <div class="space-y-1" data-reveal>
-                            <dt><flux:heading>{{ $feature }}</flux:heading></dt>
-                            <dd><flux:text>{{ $explanation }}</flux:text></dd>
-                        </div>
-                    @endforeach
-                </dl>
-            </section>
-
-            <section id="trust" class="mx-auto w-full max-w-3xl px-5 py-14" data-picture="library" aria-labelledby="trust-title">
-                <div class="grid items-start gap-8 bg-accent p-6 text-accent-foreground sm:grid-cols-[2fr_3fr] sm:p-8">
-                    <div class="space-y-2" data-reveal>
-                        <p class="stat-number">95%</p>
-                        <p>{{ __('of surveyed students preferred a direct landlord-to-student platform.') }}</p>
-                    </div>
-                    <div class="space-y-3" data-reveal>
-                        <flux:heading size="xl" level="2" id="trust-title" class="!text-accent-foreground">{{ __('Trust starts here') }}</flux:heading>
-                        <p>{{ __('Landlord identity and property documents are reviewed before a home can be listed. Students sign up with their FUTA matric number and student ID.') }}</p>
-                        <p class="text-sm">{{ __('Based on the 150-student survey described in the CVE 507 Group 1 presentation.') }}</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mx-auto w-full max-w-3xl px-5 py-14" data-picture="futa-campus" aria-labelledby="owner-title">
-                <div class="space-y-4 bg-zinc-100 p-6 sm:p-8" data-reveal>
-                    <flux:heading size="xl" level="2" id="owner-title">{{ __('Own a student rental?') }}</flux:heading>
-                    <flux:text class="max-w-md">{{ __('RentDirect is designed to help FUTA students and local landlords connect without hidden middleman fees.') }}</flux:text>
-                    <flux:button variant="primary" icon:trailing="arrow-right" :href="route('register', ['role' => 'landlord'])">{{ __('Create a landlord account') }}</flux:button>
-                </div>
-            </section>
-
-            <footer class="mx-auto w-full max-w-3xl space-y-4 px-5 py-10">
-                <a class="brand" href="{{ route('home') }}">rent<span>direct</span></a>
-                <flux:text>{{ __('Student housing, direct. Built for the FUTA community in Akure.') }}</flux:text>
-                <details class="text-sm">
-                    <summary class="w-fit cursor-pointer text-accent-content">{{ __('Photo credits') }}</summary>
-                    <ul class="mt-3 list-disc space-y-2 ps-5 text-zinc-600 [&_a]:underline [&_a]:underline-offset-3">
-                        <li><a href="https://commons.wikimedia.org/wiki/File:Federal_University_of_Technology,_Akure,_Ondo_State_2.jpg">“Federal University of Technology, Akure, Ondo State 2”</a> by Favouridowu, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons.</li>
-                        <li><a href="https://commons.wikimedia.org/wiki/File:Federal_University_of_Technology,_Akure,_Ondo_State_5.jpg">“Federal University of Technology, Akure, Ondo State 5”</a> by Favouridowu, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons.</li>
-                        <li><a href="https://commons.wikimedia.org/wiki/File:Centre_for_Continuing_Education,_Federal_University_of_Technology,_Akure,_Ondo_State..jpg">“Centre for Continuing Education, Federal University of Technology, Akure, Ondo State”</a> by Favouridowu, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons.</li>
-                        <li><a href="https://commons.wikimedia.org/wiki/File:Albert_Ilemobade_Library,_Federal_University_of_Technology,_Akure,_Ondo_State_2.jpg">“Albert Ilemobade Library, Federal University of Technology, Akure, Ondo State 2”</a> by Favouridowu, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons.</li>
-                    </ul>
-                </details>
-                <flux:text size="sm">{{ __('Campus photos show FUTA in Akure, not rental properties. Listing distances are straight-line estimates from campus.') }}</flux:text>
-            </footer>
-        </div>
-
-        <figure class="photo-rail" aria-label="Photographs of the FUTA campus in Akure">
-            <img class="photo-base" src="{{ asset('images/federal-university-of-technology-akure-ondo-state.jpg') }}" alt="" width="1920" height="1436" fetchpriority="high" aria-hidden="true">
-            <div class="photo-stage" data-reveal>
-                <img class="photo-scene is-active" src="{{ asset('images/federal-university-of-technology-akure-ondo-state.jpg') }}" alt="The FUTA monument at the Federal University of Technology Akure" width="1920" height="1436" data-scene-image="futa-sign">
-                <img class="photo-scene"src="{{ asset('images/federal-university-of-technology-akure-ondo-state-2.jpg') }}" alt="A sign for the Federal University of Technology Akure beside the campus road" width="1920" height="1436" loading="lazy" data-scene-image="futa-campus" aria-hidden="true">
-                <img class="photo-scene" src="{{ asset('images/centre-for-continuing-education-federal-university-of.jpg') }}" alt="Centre for Continuing Education building at FUTA" width="1920" height="1436" loading="lazy" data-scene-image="continuing" aria-hidden="true">
-                <img class="photo-scene" src="{{ asset('images/albert-ilemobade-library-federal-university-of-technology.jpg') }}" alt="Albert Ilemobade Library building at FUTA" width="1920" height="1436" loading="lazy" data-scene-image="library" aria-hidden="true">
-                <figcaption class="photo-caption">
-                    <div>
-                        <p class="photo-title" data-photo-caption>FUTA campus, Akure</p>
-                        <p class="photo-description">A place to call home, close to campus.</p>
-                    </div>
-                    <span>Photos of campus · not listings</span>
-                </figcaption>
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RentDirect: student housing near FUTA in Akure</title>
+<meta name="description" content="Vacant student rooms around FUTA from landlords whose documents are checked, agreed directly between student and landlord.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RentDirect: student housing near FUTA in Akure">
+<meta property="og:description" content="Search vacant student rooms and deal with the landlord directly.">
+<meta property="og:image" content="{{ asset('images/apartment-block-accra.jpg') }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f9fa">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('assets/system.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/ui/cards.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/motion/motion.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/backgrounds/backgrounds.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/layout/layout.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/icons/icon.css') }}">
+<style>
+:root {
+  --p-bg: #f7f9fa; --p-surface: #ecf0f2; --p-ink: #1f3038; --p-muted: #5d6b72;
+  --p-accent: #0d7480; --p-accent-ink: #f7f9fa; --p-action: #0d7480; --p-action-ink: #f7f9fa;
+  --p-inv-bg: #1f3038; --p-inv-surface: #2c3c44; --p-inv-ink: #f7f9fa; --p-inv-muted: #9ea7ab;
+  --p-inv-accent: #f7f9fa; --p-inv-accent-ink: #1f3038; --p-inv-action: #f7f9fa; --p-inv-action-ink: #1f3038;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.038em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="{{ asset('assets/moments/moments.js') }}">
+<link rel="modulepreload" href="{{ asset('assets/moments/lib.js') }}">
+<link rel="modulepreload" href="{{ asset('assets/moments/photo-chapters/moment.js') }}">
+<link rel="modulepreload" href="{{ asset('assets/moments/word-highlight/moment.js') }}">
+<style>
+  /* a listing photograph keeps one shape in its card; on a phone the full-width one is wider */
+  #homes .tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); }
+  #homes .tile a { display: grid; gap: var(--s-2); }
+  @media (max-width: 639px) { #homes .tile:last-child:nth-child(odd) img { aspect-ratio: 16 / 9; } }
+  /* the checks list beside its photograph */
+  #checks .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-body); }
+  .side-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); min-height: 280px; }
+  .side-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* each photograph beside text runs to the foot of its screen */
+  @media (min-width: 1024px) { #checks .grid, #landlords .grid { grid-template-rows: minmax(0, 1fr); } .side-photo { align-self: stretch; } }
+  /* stacked: the photograph keeps its own shape across the column */
+  @media (max-width: 1023px) { .side-photo { align-self: start; width: 100%; aspect-ratio: 4 / 3; min-height: 0; margin-top: var(--s-5); } }
+</style>
+</head>
+<body>
+<!-- type: service
+     deal: hero split, nav nav-centre, close close-photo, footer footer-dark, rhythm dark-band, buttons solid, mark: the client's wordmark
+     moments: photo-chapters (#renting), word-highlight (#why) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">rentdirect</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#homes">Homes <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Areas</p>
+              @foreach ($areas as $area)
+                <a href="{{ route('listings.index', ['area' => $area->value]) }}">{{ $area->label() }}</a>
+              @endforeach
             </div>
-        </figure>
+            <div class="menu-col span-3">
+              <p class="t-label">Sort</p>
+              <a href="{{ route('listings.index', ['sort' => 'cheapest']) }}">Lowest rent</a>
+              <a href="{{ route('listings.index', ['sort' => 'closest']) }}">Closest to campus</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#renting">Renting</a></div>
+      <div class="nav__item"><a class="nav__link" href="#checks">Checks</a></div>
+      <div class="nav__item"><a class="nav__link" href="#landlords">Landlords</a></div>
+    </nav>
+    <div class="nav__actions">
+      @auth
+        <a class="nav__link" href="{{ route('dashboard') }}">Dashboard</a>
+      @else
+        <a class="nav__link" href="{{ route('login') }}">Log in</a>
+      @endauth
+      <a class="btn btn--primary" href="{{ route('listings.index') }}">Search homes</a>
     </div>
-</x-layouts::public>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Student housing near FUTA in Akure</h1>
+        <p class="hero__lead">Find vacant rooms by rent, area and distance, message the landlord in the app and agree the terms in writing, with no caretaker.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="{{ route('listings.index') }}">Search homes</a>
+          <a class="btn btn--secondary" href="{{ route('register', ['role' => 'landlord']) }}">Add your rental</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="{{ asset('images/apartment-block-accra.jpg') }}" alt="A four-storey apartment block with balconies under a tiled roof" width="1920" height="1724" fetchpriority="high" data-source="library" data-subject="apartment block">
+        @if ($lowestRent)
+          <div class="ly-float">
+            <div class="ly-float__row"><span class="ly-live">Vacant now</span><span>per year</span></div>
+            <div class="ly-float__title">Rooms from {{ $lowestRent }}</div>
+          </div>
+        @endif
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="homes" aria-labelledby="homes-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><h2 id="homes-h">Vacant homes near FUTA</h2></div>
+        <a class="link" href="{{ route('listings.index') }}">See every home on the map</a>
+      </div>
+      @if ($listings->isEmpty())
+        <p class="t-lead measure">No homes are listed yet. Create a student account and save an alert to hear about the first one.</p>
+        <p><a class="link" href="{{ route('register') }}">Create a student account</a></p>
+      @else
+        <ul class="grid">
+          @foreach ($listings as $listing)
+            <li class="tile span-4">
+              <a href="{{ route('listings.show', $listing) }}">
+                @if ($listing->photos->isNotEmpty())
+                  <img src="{{ $listing->photos->first()->url() }}" alt="Photograph for {{ $listing->title }}" width="1280" height="960" loading="lazy" data-source="client" data-subject="listing">
+                @endif
+                <h3 class="t-card">{{ $listing->title }}</h3>
+                <p class="muted">{{ $listing->area->label() }}, {{ $listing->distance_km }} km from campus</p>
+                <p>{{ $listing->formattedRent() }} a year</p>
+              </a>
+            </li>
+          @endforeach
+        </ul>
+      @endif
+    </div>
+  </section>
+
+  <section class="section" id="renting" data-moment="photo-chapters" aria-labelledby="renting-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="renting-h">How renting works</h2><p>Four steps take a vacant room to an agreed deal.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ asset('images/two-storey-house-accra.jpg') }}" alt="A two-storey house with a balcony behind a red wall" width="1920" height="1440" loading="lazy" data-source="library" data-subject="house"></figure>
+          <h3>The landlord lists the home</h3>
+          <p>A checked landlord adds photos, the yearly rent and the details, then pins the home on the map.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ asset('images/houses-katampe-hill-abuja.jpg') }}" alt="Houses behind perimeter walls seen from a hill" width="1920" height="1440" loading="lazy" data-source="library" data-subject="houses"></figure>
+          <h3>The student searches</h3>
+          <p>Filter vacant rooms by rent, area, home type and distance from campus, as a list or on the map.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ asset('images/single-upper-room.jpg') }}" alt="A pink house with an outside staircase to the upper room" width="1920" height="1279" loading="lazy" data-source="library" data-subject="upstairs room"></figure>
+          <h3>They message each other</h3>
+          <p>A verified student writes to the landlord in the app, and the chat stays private to both.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ asset('images/apartment-living-room.jpg') }}" alt="A furnished living room with a blue wall and an orange armchair" width="1920" height="1440" loading="lazy" data-source="library" data-subject="living room"></figure>
+          <h3>Both agree the deal</h3>
+          <p>One side writes the terms. When the other accepts, the deal is recorded and the home shows as rented.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section statement" id="why" data-moment="word-highlight" aria-label="Why students deal direct">
+    <div class="wrap">
+      <p class="mo-wh__text">In a survey of 150 students, 95% preferred to deal with the landlord <strong>directly</strong>, and see the rent before arranging any visit.</p>
+      <p class="t-small muted">Student survey reported in the CVE 507 Group 1 presentation.</p>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="checks" aria-labelledby="checks-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head"><h2 id="checks-h">Documents checked before contact</h2></div>
+      <div class="grid fill">
+        <ul class="rows span-6">
+          <li><span class="rows__name">Landlords<small>NIN, property document and proof of ownership</small></span><span class="rows__value">Before listing</span></li>
+          <li><span class="rows__name">Students<small>FUTA matric number and student ID card</small></span><span class="rows__value">Before messaging</span></li>
+          <li><span class="rows__name">Reviews<small>Written by the student on an agreed deal</small></span><span class="rows__value">After a deal</span></li>
+          <li><span class="rows__name">Alerts<small>In the app and by email for saved searches</small></span><span class="rows__value">On new rooms</span></li>
+        </ul>
+        <div class="side-photo span-6 start-7">
+          <img src="{{ asset('images/apartment-bedroom.jpg') }}" alt="A made bed with a bench and a writing table in a bright room" width="1280" height="960" loading="lazy" data-source="library" data-subject="bedroom">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="landlords" aria-labelledby="landlords-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="landlords-h">For landlords with student rooms</h2>
+            <p>Send your documents once. After approval you add photos, set the yearly rent and answer students yourself.</p>
+          </div>
+          <a class="btn btn--secondary" href="{{ route('register', ['role' => 'landlord']) }}">Add your rental</a>
+        </div>
+        <div class="side-photo span-6 start-7">
+          <img src="{{ asset('images/storey-building-ghana.jpg') }}" alt="A two-storey building with an upstairs veranda and shops below" width="1280" height="852" loading="lazy" data-source="library" data-subject="storey building">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Find your next room</h2><p class="t-lead">Browsing is open to everyone.</p></div>
+        <a class="btn btn--primary" href="{{ route('listings.index') }}">Search homes</a>
+      </div>
+      <div class="close__media"><img src="{{ asset('images/rooftop-terrace-accra.jpg') }}" alt="A white apartment building with a roof terrace and balconies" width="1920" height="1440" loading="lazy" data-source="library" data-subject="apartment terrace"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top">rentdirect</a>
+          <p class="footer__lede">Student housing near FUTA, agreed between student and landlord.</p>
+        </div>
+        <div class="span-3 start-7 footer__col">
+          <h3>Areas</h3>
+          <ul>
+            @foreach ($areas as $area)
+              <li><a href="{{ route('listings.index', ['area' => $area->value]) }}">{{ $area->label() }}</a></li>
+            @endforeach
+          </ul>
+        </div>
+        <div class="span-3 footer__col">
+          <h3>Account</h3>
+          <ul>
+            @auth
+              <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
+            @else
+              <li><a href="{{ route('login') }}">Log in</a></li>
+              <li><a href="{{ route('register') }}">Create a student account</a></li>
+            @endauth
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {{ now()->year }} RentDirect</span>
+        <a class="credits" href="{{ route('credits') }}">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="{{ asset('assets/system.js') }}"></script>
+<script type="module" src="{{ asset('assets/motion/motion.js') }}"></script>
+<script type="module" src="{{ asset('assets/layout/layout.js') }}"></script>
+</body>
+</html>

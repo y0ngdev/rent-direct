@@ -4,8 +4,6 @@
     <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" aria-label="{{ __('Main navigation') }}">
         <a class="hover:text-accent-content" href="{{ route('listings.index') }}">{{ __('Find a home') }}</a>
 
-        {{ $slot }}
-
         @auth
             <a class="hover:text-accent-content" href="{{ route('messages.index') }}">{{ __('Messages') }}</a>
             <flux:button size="sm" variant="primary" :href="route('dashboard')">{{ __('Dashboard') }}</flux:button>

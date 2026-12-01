@@ -70,12 +70,7 @@ select:focus[data-flux-control] {
     --rd-ink: #1f3038;
     --rd-accent: #0d7480;
     --rd-accent-ink: #ffffff;
-    --rd-display: 'Young Serif', Georgia, serif;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 24px;
+    --rd-display: 'Hanken Grotesk', system-ui, sans-serif;
 }
 
 .rd-app {
@@ -91,6 +86,8 @@ html {
 }
 
 .rd-public {
+    --font-sans: var(--rd-display);
+    font-family: var(--rd-display);
     background: var(--rd-ground);
     color: var(--rd-ink);
     color-scheme: light;
@@ -100,14 +97,8 @@ html {
     font-family: var(--rd-display);
     font-size: clamp(30px, 4vw, 40px);
     font-weight: 400;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
     line-height: 1.1;
-}
-
-/* The landing page headline uses the same face at display size. */
-.rd-public h1.hero-title[data-flux-heading] {
-    font-size: clamp(44px, 5vw, 64px);
-    line-height: 1;
 }
 
 [x-cloak] {
@@ -129,174 +120,13 @@ html {
     flex: 0 0 auto;
     color: var(--rd-ink);
     font-family: var(--rd-display);
-    font-size: 18px;
-    letter-spacing: -0.04em;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
 }
 
 .brand span {
     color: var(--rd-accent);
-}
-
-.stat-number {
-    font-family: var(--rd-display);
-    font-size: 64px;
-    letter-spacing: -0.06em;
-    line-height: 0.95;
-}
-
-/* Landing page: content beside a sticky rail of campus photos. */
-
-.site-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-    min-height: 100svh;
-}
-
-.content-column {
-    min-width: 0;
-}
-
-.hero-section {
-    min-height: calc(100svh - 64px);
-}
-
-.photo-rail {
-    position: relative;
-    min-height: calc(100svh - 24px);
-    margin: 12px 12px 12px 0;
-}
-
-.photo-base {
-    display: block;
-    width: 100%;
-    height: calc(100svh - 24px);
-    object-fit: cover;
-    object-position: center 70%;
-}
-
-.photo-stage {
-    position: sticky;
-    top: 12px;
-    height: calc(100svh - 24px);
-    min-height: 480px;
-    margin-top: calc(24px - 100svh);
-    overflow: hidden;
-}
-
-.photo-scene {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 70%;
-    opacity: 0;
-    animation: photo-drift 18s ease-in-out infinite alternate;
-    transition: opacity 1.1s ease;
-}
-
-.photo-scene.is-active {
-    opacity: 1;
-}
-
-.photo-caption {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    min-height: 76px;
-    padding: 14px 20px;
-    background: var(--rd-ground);
-    color: var(--rd-ink);
-    font-size: 14px;
-}
-
-.photo-title {
-    font-size: 16px;
-    font-weight: 500;
-}
-
-.photo-caption > span {
-    text-align: right;
-}
-
-[data-reveal] {
-    opacity: 1;
-    transform: none;
-}
-
-.has-motion [data-reveal]:not(.revealed) {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 560ms ease, transform 560ms ease;
-}
-
-.has-motion [data-reveal].revealed {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 560ms ease, transform 560ms ease;
-}
-
-@media (max-width: 900px) {
-    .site-layout {
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* Lets the photos sit between the header and the first section. */
-    .content-column {
-        display: contents;
-    }
-
-    .content-column > * {
-        order: 2;
-    }
-
-    .content-column > header {
-        order: 0;
-    }
-
-    .photo-rail {
-        order: 1;
-        height: 36svh;
-        min-height: 200px;
-        margin: 0 12px;
-    }
-
-    .hero-section {
-        min-height: auto;
-    }
-
-    .photo-base,
-    .photo-stage {
-        position: absolute;
-        inset: 0;
-        height: 100%;
-    }
-
-    .photo-stage {
-        min-height: 0;
-        margin-top: 0;
-    }
-
-    .photo-caption {
-        display: none;
-    }
-}
-
-@keyframes photo-drift {
-    from {
-        transform: scale(1);
-    }
-
-    to {
-        transform: scale(1.055);
-    }
 }
 
 /* Sign-in pages: campus photo beside the form. */
@@ -367,30 +197,5 @@ html {
     .auth-form-shell > div,
     .auth-form-shell form {
         gap: 16px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-    }
-
-    .has-motion [data-reveal]:not(.revealed),
-    .has-motion [data-reveal].revealed {
-        opacity: 1;
-        transform: none;
-    }
-
-    .photo-scene {
-        animation: none;
     }
 }

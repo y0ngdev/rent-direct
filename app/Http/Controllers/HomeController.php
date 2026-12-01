@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ListingArea;
-use App\Enums\ListingType;
 use App\Models\Listing;
 use Illuminate\Contracts\View\View;
 
@@ -14,10 +13,12 @@ class HomeController extends Controller
      */
     public function __invoke(): View
     {
+        $lowestRent = Listing::query()->visible()->min('annual_rent');
+
         return view('rent-direct', [
-            'listings' => Listing::query()->visible()->withCardDetails()->latest()->latest('id')->limit(4)->get(),
+            'listings' => Listing::query()->visible()->with('photos')->latest()->latest('id')->limit(3)->get(),
+            'lowestRent' => $lowestRent === null ? null : '₦'.number_format((int) $lowestRent),
             'areas' => ListingArea::cases(),
-            'types' => ListingType::cases(),
         ]);
     }
 }

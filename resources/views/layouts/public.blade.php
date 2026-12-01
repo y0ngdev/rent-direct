@@ -4,10 +4,7 @@
         @include('partials.public-head')
     </head>
     <body class="rd-app rd-public min-h-screen antialiased">
-        {{-- A page that places the header inside its own layout passes :show-header="false". --}}
-        @if ($showHeader ?? true)
-            <x-public-header class="max-w-6xl" />
-        @endif
+        <x-public-header class="max-w-6xl" />
 
         <main>
             {{ $slot }}

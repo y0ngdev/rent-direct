@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PhotoCreditsController;
 use App\Http\Controllers\VerificationDocumentController;
 use App\Models\Verification;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('credits', PhotoCreditsController::class)->name('credits');
 
 Route::livewire('homes', 'pages::listings.index')->name('listings.index');
 Route::livewire('homes/{listing}', 'pages::listings.show')->whereNumber('listing')->name('listings.show');
